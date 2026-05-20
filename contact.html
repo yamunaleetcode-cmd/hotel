@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-flex">
+        <h2 class="logo">Paradise</h2>
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="mybookings.html">My Bookings</a>
+            <a href="about.html">About</a>
+        </nav>
+    </div>
+</header>
+
+<section class="container section">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-grid">
+
+        <div class="contact-info-box">
+            <h3>Reach Us</h3>
+            <p>📞 +91 9876543210</p>
+            <p>📧 paradisehotel@gmail.com</p>
+            <p>📍 Tamil Nadu, India</p>
+        </div>
+
+        <div class="contact-form-box">
+            <h3>Send Message</h3>
+
+            <input id="name" placeholder="Your Name">
+            <input id="email" placeholder="Your Email">
+            <textarea id="msg" placeholder="Your Message"></textarea>
+
+            <button onclick="sendMsg()">Send Message</button>
+
+            <p id="successMsg" class="success-msg"></p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function sendMsg(){
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let msg = document.getElementById("msg").value;
+
+    if(!name || !email || !msg){
+        alert("Fill all fields");
+        return;
+    }
+
+    let messages = JSON.parse(localStorage.getItem("messages")) || [];
+    messages.push({name,email,msg});
+    localStorage.setItem("messages", JSON.stringify(messages));
+
+    document.getElementById("successMsg").innerText = "✅ Message sent!";
+}
+</script>
+
+</body>
+</html>

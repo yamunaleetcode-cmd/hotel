@@ -1,0 +1,289 @@
+Replace your full `offers.html` with this enhanced real-website version.
+
+```html id="6x3rta"
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Offers - Paradise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="container nav-flex">
+
+        <h2 class="logo">Paradise</h2>
+
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="index.html#hotels">Hotels</a>
+            <a href="offers.html">Offers</a>
+            <a href="mybookings.html">My Bookings</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <div id="userArea"></div>
+
+    </div>
+
+</header>
+
+
+
+<!-- HERO -->
+<section class="hero offer-hero">
+
+    <div class="hero-content">
+
+        <h1>🔥 Exclusive Travel Offers</h1>
+
+        <p>
+            Save more on every destination
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- FEATURED OFFER -->
+<section class="container section">
+
+    <div class="featured-offer">
+
+        <h2>🎉 Mega Summer Sale</h2>
+
+        <p>
+            Flat 25% OFF on all destinations
+            using coupon code
+            <b>SUMMER25</b>
+        </p>
+
+        <div class="offer-code-box">
+
+            SUMMER25
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- OFFER GRID -->
+<section class="container section">
+
+    <h2 class="section-title">
+        Available Destination Offers
+    </h2>
+
+    <div class="offer-grid">
+
+        <!-- OOTY -->
+        <div class="offer-card">
+
+            <img src="images/ooty.jpg">
+
+            <div class="offer-body">
+
+                <span class="offer-badge">
+                    20% OFF
+                </span>
+
+                <h3>Ooty Special</h3>
+
+                <p>
+                    Enjoy cool hill station stays
+                    with premium rooms and
+                    breakfast included.
+                </p>
+
+                <div class="city-offer">
+
+                    <span>Coupon:</span>
+
+                    <div class="offer-code-box small">
+                        OOTY20
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- GOA -->
+        <div class="offer-card">
+
+            <img src="images/goa.jpg">
+
+            <div class="offer-body">
+
+                <span class="offer-badge">
+                    LIMITED
+                </span>
+
+                <h3>Goa Beach Deal</h3>
+
+                <p>
+                    Party nights, beach stays,
+                    and luxury rooms with
+                    discounted pricing.
+                </p>
+
+                <div class="city-offer">
+
+                    <span>Coupon:</span>
+
+                    <div class="offer-code-box small">
+                        GOA15
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MALDIVES -->
+        <div class="offer-card">
+
+            <img src="images/maldives.jpg">
+
+            <div class="offer-body">
+
+                <span class="offer-badge">
+                    HOT DEAL
+                </span>
+
+                <h3>Maldives Luxury</h3>
+
+                <p>
+                    Experience premium water villas
+                    and luxury resorts with
+                    huge savings.
+                </p>
+
+                <div class="city-offer">
+
+                    <span>Coupon:</span>
+
+                    <div class="offer-code-box small">
+                        LUX30
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- HOW TO USE -->
+<section class="container section">
+
+    <div class="coupon-box">
+
+        <h3>💡 How To Use Offers</h3>
+
+        <p class="offer-info">
+
+            1. Copy the coupon code from above offers.
+
+        </p>
+
+        <p class="offer-info">
+
+            2. Select your hotel and continue booking.
+
+        </p>
+
+        <p class="offer-info">
+
+            3. Enter coupon code in booking page.
+
+        </p>
+
+        <p class="offer-info">
+
+            4. Discount will apply automatically.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* USER LOAD */
+function loadUser(){
+
+    let user =
+    JSON.parse(localStorage.getItem("loggedUser"));
+
+    if(user){
+
+        document.getElementById("userArea")
+        .innerHTML = `
+
+        <div class="user-box">
+
+            <span class="user-name">
+                👤 ${user.name}
+            </span>
+
+            <span
+            class="logout-icon"
+            onclick="logout()">
+
+            ⏻
+
+            </span>
+
+        </div>
+        `;
+    }
+
+    else{
+
+        document.getElementById("userArea")
+        .innerHTML =
+
+        `<a href="login.html">Login</a>`;
+    }
+}
+
+
+/* LOGOUT */
+function logout(){
+
+    localStorage.removeItem("loggedUser");
+
+    window.location.href = "index.html";
+}
+
+
+window.onload = loadUser;
+
+</script>
+
+</body>
+</html>
+```
